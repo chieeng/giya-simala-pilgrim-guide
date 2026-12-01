@@ -453,7 +453,12 @@ def background_css() -> str:
                     ".st-key-chips .stButton > button, .st-key-view [data-testid='stButtonGroup'] {"
                     " background: rgba(255,255,255,.78) !important; backdrop-filter: blur(6px); }"
                     ".st-key-view [data-testid='stButtonGroup'] { border-radius: 10px; padding: 2px; }"
-                    ".or-ask span { background: rgba(250,249,245,.85); padding: 2px 10px; border-radius: 999px; }")
+                    ".or-ask span { background: rgba(250,249,245,.85); padding: 2px 10px; border-radius: 999px; }"
+                    "[data-testid='stChatMessage'] [data-testid='stExpander'] details {"
+                    " background: rgba(255,255,255,.82) !important; border-radius: 10px; padding: 0 8px; }"
+                    "[data-testid='stChatMessage']:has([data-testid='stChatMessageAvatarUser'])"
+                    " [data-testid='stChatMessageContent'] { background: #EAE6DA !important;"
+                    " box-shadow: 0 1px 2px rgba(20,20,19,.08); }")
     return ""
 
 
