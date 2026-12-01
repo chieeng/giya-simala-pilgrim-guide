@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#D97757"            # warm coral accent
+backgroundColor = "#FAF9F5"         # warm off-white
+secondaryBackgroundColor = "#F0EEE6"
+textColor = "#141413"
+borderColor = "#E8E6DC"
+baseRadius = "0.75rem"
+showSidebarBorder = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

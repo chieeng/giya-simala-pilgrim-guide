@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Arial, sans-serif" font-size="13">
+  <rect width="1200" height="760" fill="#fff"/>
+  <rect x="10" y="10" width="1180" height="740" rx="8" fill="#fafafa" stroke="#333" stroke-width="2"/>
+  <rect x="10" y="10" width="1180" height="34" rx="8" fill="#e6e6e6" stroke="#333" stroke-width="2"/>
+  <circle cx="30" cy="27" r="5" fill="#bbb"/><circle cx="48" cy="27" r="5" fill="#bbb"/><circle cx="66" cy="27" r="5" fill="#bbb"/>
+  <rect x="90" y="17" width="420" height="20" rx="4" fill="#fff" stroke="#999"/>
+  <text x="100" y="31" fill="#666" font-size="11">giya-simala.streamlit.app | Giya: Simala Pilgrim Guide</text>
+
+  <!-- sidebar -->
+  <rect x="20" y="54" width="290" height="686" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="34" y="82" font-size="18" font-weight="bold">⛪ Giya</text>
+  <text x="34" y="100" font-size="11" fill="#666">Simala Pilgrim Guide  (st.sidebar)</text>
+  <text x="34" y="128" font-weight="bold">Trip Planner (st.form)</text>
+  <text x="34" y="148" font-size="11">Starting point</text>
+  <rect x="34" y="153" width="262" height="24" fill="#fff" stroke="#888"/><text x="42" y="169" font-size="11" fill="#666">Cebu City ▾</text>
+  <text x="34" y="194" font-size="11">Visit date</text><text x="170" y="194" font-size="11">Group size</text>
+  <rect x="34" y="199" width="126" height="24" fill="#fff" stroke="#888"/><text x="42" y="215" font-size="11" fill="#666">2026/12/02</text>
+  <rect x="170" y="199" width="126" height="24" fill="#fff" stroke="#888"/><text x="178" y="215" font-size="11" fill="#666">–  4  +</text>
+  <text x="34" y="240" font-size="11">Budget per person (PHP)</text>
+  <line x1="34" y1="256" x2="296" y2="256" stroke="#888" stroke-width="3"/><circle cx="90" cy="256" r="7" fill="#555"/><text x="260" y="250" font-size="11">500</text>
+  <text x="34" y="280" font-size="11">Travel mode</text>
+  <rect x="34" y="285" width="262" height="24" fill="#fff" stroke="#888"/><text x="42" y="301" font-size="11" fill="#666">Commute (bus + habal-habal) ▾</text>
+  <rect x="34" y="319" width="12" height="12" fill="#fff" stroke="#555"/><text x="54" y="330" font-size="11">Senior / PWD in group</text>
+  <rect x="34" y="339" width="12" height="12" fill="#fff" stroke="#555"/><text x="54" y="350" font-size="11">Traveling with kids</text>
+  <rect x="34" y="362" width="262" height="30" rx="5" fill="#d9534f"/><text x="130" y="382" fill="#fff" font-weight="bold">Plan my trip</text>
+
+  <text x="34" y="424" font-weight="bold">Settings</text>
+  <text x="34" y="444" font-size="11">Reply language</text>
+  <rect x="34" y="449" width="262" height="24" fill="#fff" stroke="#888"/><text x="42" y="465" font-size="11" fill="#666">English / Cebuano / Tagalog ▾</text>
+  <text x="34" y="490" font-size="11">Model</text>
+  <rect x="34" y="495" width="262" height="24" fill="#fff" stroke="#888"/><text x="42" y="511" font-size="11" fill="#666">gpt-6-luna ▾</text>
+  <text x="34" y="536" font-size="11">Temperature</text>
+  <line x1="34" y1="552" x2="296" y2="552" stroke="#888" stroke-width="3"/><circle cx="130" cy="552" r="7" fill="#555"/><text x="270" y="546" font-size="11">0.4</text>
+  <rect x="34" y="568" width="30" height="16" rx="8" fill="#d9534f"/><circle cx="56" cy="576" r="6" fill="#fff"/><text x="72" y="581" font-size="11">LLM guard (extra safety check)</text>
+  <line x1="34" y1="604" x2="296" y2="604" stroke="#999" stroke-dasharray="4,3"/>
+  <text x="34" y="624" font-size="11" fill="#666">Info last updated: Nov 25, 2026</text>
+  <rect x="34" y="640" width="262" height="28" rx="5" fill="#fff" stroke="#555"/><text x="138" y="659">Clear chat</text>
+
+  <!-- main -->
+  <text x="330" y="88" font-size="24" font-weight="bold">Giya: Simala Pilgrim Guide</text>
+  <text x="330" y="108" font-size="11" fill="#666">Ask Ate Sim how to get to Simala Shrine, what to wear, the best day to go, and what to bring.</text>
+  <text x="330" y="138" font-weight="bold" fill="#d9534f">💬 Chat</text><line x1="330" y1="145" x2="390" y2="145" stroke="#d9534f" stroke-width="2"/>
+  <text x="410" y="138">🗺 Itinerary</text><text x="510" y="138">✅ Checklist</text><text x="615" y="138">🛡 Defense log</text>
+  <text x="740" y="138" font-size="11" fill="#666">(st.tabs)</text>
+  <line x1="330" y1="146" x2="1170" y2="146" stroke="#ccc"/>
+
+  <rect x="330" y="160" width="200" height="28" rx="6" fill="#fff" stroke="#888"/><text x="348" y="179" font-size="11">How do I get there by bus?</text>
+  <rect x="540" y="160" width="200" height="28" rx="6" fill="#fff" stroke="#888"/><text x="580" y="179" font-size="11">What should I wear?</text>
+  <rect x="750" y="160" width="200" height="28" rx="6" fill="#fff" stroke="#888"/><text x="802" y="179" font-size="11">When is mass?</text>
+  <rect x="960" y="160" width="200" height="28" rx="6" fill="#fff" stroke="#888"/><text x="1004" y="179" font-size="11">What should I bring?</text>
+  <text x="1080" y="204" font-size="10" fill="#888">quick chips (st.button)</text>
+
+  <text x="330" y="232" font-size="16">⛪</text>
+  <text x="356" y="230">Maayong adlaw! I'm <tspan font-weight="bold">Ate Sim</tspan>. Fill in the Trip Planner or ask me anything.</text>
+
+  <rect x="900" y="250" width="260" height="30" rx="8" fill="#e8eef7" stroke="#8aa4cc"/><text x="912" y="270">We're 4 from Talamban this Sunday.</text>
+
+  <rect x="330" y="296" width="640" height="186" rx="8" fill="#f3f3f3" stroke="#999"/>
+  <text x="346" y="318" font-weight="bold">Ate Sim</text>
+  <text x="346" y="340">Sunday is a <tspan font-weight="bold">high crowd</tspan> day, so leave Cebu City by about 5:30 AM.</text>
+  <text x="346" y="362">1. Ceres bus from Cebu South Bus Terminal (Oslob/Bato via Sibonga)</text>
+  <text x="346" y="382">2. Get off at the Simala turnoff near 7-Eleven</text>
+  <text x="346" y="402">3. Habal-habal uphill, about 10–15 minutes</text>
+  <text x="346" y="424">Cost for 4: approx. PHP 800 to 1,200 round trip.</text>
+  <text x="346" y="446" font-style="italic" font-size="11" fill="#666">Info last updated: November 25, 2026</text>
+  <rect x="346" y="456" width="330" height="20" rx="4" fill="#fff" stroke="#bbb"/>
+  <text x="354" y="470" font-size="10" fill="#555">▸ How Giya answered: 🔧 tools · 📚 sources (RAG)</text>
+
+  <rect x="330" y="500" width="840" height="150" rx="6" fill="none" stroke="#bbb" stroke-dasharray="6,4"/>
+  <text x="560" y="570" fill="#999">chat history (st.chat_message + st.session_state)</text>
+  <rect x="330" y="664" width="130" height="26" rx="5" fill="#fff" stroke="#888"/><text x="344" y="682" font-size="11">Export chat (.txt)</text>
+
+  <rect x="330" y="702" width="840" height="34" rx="17" fill="#fff" stroke="#333"/>
+  <text x="350" y="724" fill="#888">Type your question (English / Cebuano / Tagalog)...   (st.chat_input)</text>
+  <circle cx="1150" cy="719" r="12" fill="#555"/><text x="1145" y="724" fill="#fff" font-size="12">➤</text>
+</svg>

@@ -1,0 +1,316 @@
+/* Giya: a calm, conversation-first look: warm neutrals, serif reading text, one coral accent. */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #FAF9F5;
+  --panel: #F5F4ED;
+  --bubble: #F0EEE6;
+  --line: #E8E6DC;
+  --ink: #141413;
+  --muted: #63625C;
+  --faint: #B0AEA5;
+  --accent: #D97757;
+  --accent-dark: #C2603F;
+  --cta: #B4532F;        /* filled actions: white text passes 4.5:1 */
+  --cta-hover: #9C4527;
+  --cta-soft: #FBEDE6;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html, body, .stApp, button, input, textarea, select, [data-testid="stMarkdownContainer"] {
+  font-family: var(--sans);
+}
+.stApp { background: var(--bg); }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* one narrow reading column */
+.block-container { max-width: 880px; padding-top: 2.2rem; padding-bottom: 8rem; }
+
+/* ---------- top bar ---------- */
+.giya-top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.giya-top .mark { color: var(--accent); font-size: 18px; }
+.giya-top .name { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--ink); }
+.giya-top .sub { font-size: 13px; color: var(--muted); }
+
+/* view switcher (segmented control) */
+.st-key-view [data-testid="stButtonGroup"] { gap: 2px; }
+.st-key-view button {
+  border: none !important; background: transparent !important; color: var(--muted) !important;
+  font-size: 13px !important; font-weight: 500 !important; padding: 4px 10px !important; border-radius: 8px !important;
+}
+.st-key-view button[kind="segmented_controlActive"], .st-key-view button[aria-checked="true"] {
+  background: var(--cta-soft) !important; color: var(--cta-hover) !important; font-weight: 600 !important;
+}
+
+/* ---------- empty state: greeting + centered composer ---------- */
+.giya-greeting { text-align: center; margin: 7vh 0 22px; }
+.giya-greeting .spark { color: var(--accent); font-size: 30px; line-height: 1; display: block; margin-bottom: 14px; }
+.giya-greeting h1 {
+  font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.2; color: var(--ink);
+  margin: 0; padding: 0; letter-spacing: -0.01em;
+}
+.giya-greeting p { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+
+/* composer (chat input), both centered and pinned */
+[data-testid="stChatInput"] {
+  background: #FFFFFF !important; border: 1px solid var(--line) !important; border-radius: 20px !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, .04), 0 8px 24px -12px rgba(20, 20, 19, .12);
+}
+[data-testid="stChatInput"] textarea { font-size: 16px !important; color: var(--ink); background: #FFFFFF !important; }
+[data-testid="stChatInput"] > div, [data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] { background: #FFFFFF !important; border: none !important; }
+[data-testid="stChatInput"] textarea::placeholder { color: #75736A; }
+[data-testid="stChatInputSubmitButton"] { background: var(--accent) !important; border-radius: 10px !important; color: #fff !important; }
+[data-testid="stChatInputSubmitButton"]:disabled { background: #EBC3B3 !important; }
+.st-key-composer [data-testid="stChatInput"] textarea { min-height: 72px; }
+[data-testid="stBottomBlockContainer"] { background: linear-gradient(rgba(250, 249, 245, 0), var(--bg) 35%); }
+
+/* suggestion chips under the centered composer */
+.st-key-chips { margin-top: 10px; }
+.st-key-chips .stButton > button {
+  border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted);
+  font-size: 13.5px; font-weight: 500; padding: 6px 12px; min-height: 0; white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.st-key-chips .stButton > button:hover { background: #FFFFFF; color: var(--ink); border-color: var(--faint); }
+
+/* ---------- messages ---------- */
+[data-testid="stChatMessage"] { background: transparent; padding: 0; margin: 0 0 22px; gap: 0; }
+[data-testid^="stChatMessageAvatar"] { display: none !important; }
+
+/* visitor: soft bubble on the right */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  justify-content: flex-end;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
+  flex: 0 1 auto; max-width: 80%; background: var(--bubble); border-radius: 18px; padding: 10px 16px;
+  margin-left: auto !important; margin-right: 0 !important;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { margin: 0; font-size: 15.5px; }
+
+/* assistant: plain serif reading text, no bubble */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stMarkdownContainer"] li {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.7; color: var(--ink);
+}
+[data-testid="stChatMessage"] em { color: var(--muted); font-size: 14px; }
+.giya-who { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; display: flex; gap: 6px; align-items: center; }
+.giya-who .spark { color: var(--accent); }
+
+/* "How Giya answered" details */
+[data-testid="stChatMessage"] [data-testid="stExpander"] details { border: none; background: transparent; }
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary { padding: 2px 0; font-size: 12.5px; color: var(--muted); }
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary p {
+  font-family: var(--sans) !important; font-size: 12.5px !important; color: var(--muted) !important; line-height: 1.4 !important;
+}
+[data-testid="stChatMessage"] [data-testid="stExpander"] [data-testid="stCaptionContainer"] p {
+  font-family: var(--sans) !important; font-size: 12.5px !important; line-height: 1.5 !important; color: var(--muted) !important;
+}
+.stDownloadButton > button { border: none; background: transparent; color: var(--muted); font-size: 13px; padding: 4px 8px; min-height: 0; }
+.stDownloadButton > button:hover { background: var(--bubble); color: var(--ink); }
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary:hover { color: var(--muted); }
+[data-testid="stChatMessage"] [data-testid="stCaptionContainer"] { font-size: 12.5px; color: var(--muted); }
+
+/* thinking spinner */
+[data-testid="stSpinner"] { color: var(--muted); font-size: 14px; }
+[data-testid="stSpinner"] i { border-top-color: var(--accent) !important; }
+
+/* ---------- side panel ---------- */
+[data-testid="stSidebar"] { background: var(--panel); }
+[data-testid="stSidebarHeader"] { height: 2.4rem; min-height: 0; padding-bottom: 0; }
+[data-testid="stSidebarUserContent"] { padding-top: 0; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 14px; }
+
+/* brand row + new chat */
+.side-brand { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+.side-brand .spark { color: var(--accent); font-size: 16px; }
+.st-key-new_chat button {
+  background: #FFFFFF; border: 1px solid var(--line); color: var(--ink); font-size: 13px; min-height: 36px; padding: 0 10px;
+}
+.st-key-new_chat button:hover { border-color: var(--faint); background: #FFFFFF; color: var(--ink); }
+
+/* planned-trip summary */
+.trip-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.trip-when { font-family: var(--serif); font-size: 17px; color: var(--ink); }
+.trip-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* groups (expanders) read as quiet sections, not boxes */
+[data-testid="stSidebar"] [data-testid="stExpander"] details {
+  border: none; border-radius: 12px; background: transparent;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary { padding: 8px 4px; border-radius: 10px; }
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover { background: var(--bubble); }
+[data-testid="stSidebar"] [data-testid="stExpander"] summary p { font-size: 14px; font-weight: 600; color: var(--ink); }
+[data-testid="stSidebar"] [data-testid="stExpanderDetails"] { padding: 4px 4px 8px; }
+[data-testid="stSidebar"] .st-key-language { padding: 0 4px; }
+.st-key-language [data-testid="stButtonGroup"], .st-key-language [data-testid="stButtonGroup"] > div {
+  width: 100% !important; flex-wrap: nowrap; }
+.st-key-language button { flex: 1 1 0; padding: 4px 6px !important; font-size: 13px !important; min-height: 34px; }
+
+/* field labels: small, calm */
+[data-testid="stSidebar"] label p, [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+  font-size: 12.5px; font-weight: 500; color: var(--muted);
+}
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="input"], [data-testid="stSidebar"] input {
+  background: #FFFFFF !important;
+}
+.side-foot { font-size: 12px; line-height: 1.5; color: var(--muted); padding: 6px 4px 0; border-top: 1px solid var(--line); }
+
+/* ---------- finishing touches ---------- */
+button { transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s cubic-bezier(.2, .8, .2, 1) !important; }
+button:active:not(:disabled) { transform: scale(.97); }
+:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+::selection { background: rgba(217, 119, 87, .22); color: var(--ink); }
+textarea, input { caret-color: var(--accent); }
+* { scrollbar-width: thin; scrollbar-color: #D6D2C4 transparent; }
+.st-key-chips button { min-height: 40px; }
+
+/* buttons */
+.stButton > button, .stDownloadButton > button { border-radius: 10px; font-weight: 500; }
+.stButton > button[kind="primary"], [data-testid="stFormSubmitButton"] > button {
+  background: var(--cta); border-color: var(--cta); color: #FFFFFF; font-weight: 600;
+  box-shadow: 0 6px 16px -8px rgba(180, 83, 47, .55);
+}
+.stButton > button[kind="primary"]:hover, [data-testid="stFormSubmitButton"] > button:hover {
+  background: var(--cta-hover); border-color: var(--cta-hover); color: #FFFFFF;
+}
+
+/* secondary views (itinerary, checklist, defense log) */
+.giya-view-title { font-family: var(--serif); font-size: 28px; font-weight: 400; margin: 18px 0 4px; }
+.giya-view-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.giya-doc [data-testid="stMarkdownContainer"] p, .giya-doc [data-testid="stMarkdownContainer"] li {
+  font-family: var(--serif); font-size: 16px; line-height: 1.7;
+}
+[data-testid="stAlert"] { border-radius: 12px; }
+
+/* ---------- no side panel: everything lives above the chat ---------- */
+
+
+/* top-bar icon buttons (new chat, settings) */
+[data-testid="stPopover"] > div > button {
+  border: 1px solid transparent !important; background: transparent !important; color: var(--muted) !important;
+  min-height: 36px; padding: 0 10px; border-radius: 10px;
+}
+[data-testid="stPopover"] > div > button:hover { background: var(--bubble) !important; color: var(--ink) !important; }
+/* New chat: secondary, but always findable at the top left */
+.st-key-new_chat button {
+  background: #FFFFFF !important; border: 1px solid var(--line) !important; color: var(--ink) !important;
+  border-radius: 999px !important; min-height: 36px; padding: 0 14px 0 10px; font-size: 13.5px; font-weight: 600;
+  white-space: nowrap; box-shadow: 0 1px 2px rgba(20, 20, 19, .05);
+}
+.st-key-new_chat button [data-testid="stIconMaterial"] { color: var(--cta); }
+.st-key-new_chat button:hover { border-color: var(--accent) !important; background: var(--cta-soft) !important; }
+[data-testid="stPopoverBody"] { min-width: 300px; }
+.pop-section { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+
+/* "Plan your trip" call to action: the first, biggest choice */
+.st-key-plan_cta { gap: 6px; }
+.st-key-plan_cta button {
+  min-height: 68px; border-radius: 16px; background: var(--cta); border: 1px solid var(--cta);
+  color: #FFFFFF; justify-content: center; box-shadow: 0 14px 30px -14px rgba(180, 83, 47, .7);
+}
+.st-key-plan_cta button p { font-family: var(--serif); font-size: 20px; font-weight: 500; color: #FFFFFF; }
+.st-key-plan_cta button [data-testid="stIconMaterial"] { color: #FFFFFF; font-size: 22px; }
+.st-key-plan_cta button:hover { background: var(--cta-hover); border-color: var(--cta-hover); color: #FFFFFF; transform: translateY(-1px); }
+.cta-sub { text-align: center; font-size: 13px; color: var(--muted); }
+
+/* divider between planning and free chat */
+.or-ask { display: flex; align-items: center; gap: 14px; margin: 18px 0 6px; color: var(--muted); font-size: 13px; }
+.or-ask::before, .or-ask::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* the step-by-step planner */
+.st-key-wizard { background: #FFFFFF; border-color: var(--line) !important; border-radius: 18px !important;
+  padding: 18px 20px 14px !important; box-shadow: 0 8px 28px -16px rgba(20, 20, 19, .22); }
+.wiz-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--ink); }
+.wiz-count { font-weight: 500; color: var(--muted); }
+.st-key-wiz_close button { border: none; background: transparent; color: var(--muted); min-height: 32px; padding: 0 6px; }
+.st-key-wiz_close button:hover { background: var(--bubble); color: var(--ink); }
+.st-key-wizard [data-testid="stProgress"] > div > div > div { background: var(--line); height: 4px; }
+.st-key-wizard [data-testid="stProgress"] [role="progressbar"] > div > div { background: var(--accent); }
+.wiz-q { font-family: var(--serif); font-size: 26px; line-height: 1.25; color: var(--ink); margin-top: 6px; }
+.wiz-hint { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.st-key-wizard [data-testid="stPills"] button, .st-key-wizard [data-testid="stButtonGroup"] button { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.st-key-wiz_back button, .st-key-wiz_skip button { border: none; background: transparent; color: var(--muted); }
+.st-key-wiz_back button:hover, .st-key-wiz_skip button:hover { background: var(--bubble); color: var(--ink); }
+.st-key-wiz_next button { min-height: 42px; }
+
+/* saved trip line above the chat */
+.st-key-tripbar { background: #FFFFFF; border-color: var(--line) !important; border-radius: 14px !important; padding: 8px 10px 8px 16px !important; margin-bottom: 18px; }
+.trip-line { font-size: 14.5px; color: var(--ink); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.trip-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.st-key-edit_trip button { border: none; background: var(--bubble); color: var(--ink); min-height: 34px; font-size: 13px; }
+.st-key-edit_trip button:hover { background: #E8E5DA; }
+
+/* trip bar: accent edge marks it as "your stuff" */
+.st-key-tripbar { border-left: 4px solid var(--accent) !important; }
+.st-key-see_route button, .st-key-edit_trip button { white-space: nowrap; }
+.st-key-see_route button { border: none; background: var(--cta-soft); color: var(--cta-hover); font-weight: 600; min-height: 34px; font-size: 13px; }
+.st-key-see_route button:hover { background: #F6DCCF; color: var(--cta-hover); }
+
+/* "My trip": route map + document cards */
+.st-key-routecard, .st-key-card_itinerary, .st-key-card_checklist, .st-key-doc_itinerary, .st-key-doc_checklist {
+  background: #FFFFFF; border-color: var(--line) !important; border-radius: 16px !important; }
+.doc-head { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.doc-card-title { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.doc-card-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.st-key-routecard [data-testid="stDeckGlJsonChart"] { border-radius: 12px; overflow: hidden; }
+ol.legs { list-style: none; counter-reset: leg; padding: 0; margin: 4px 0 0; }
+ol.legs li { counter-increment: leg; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  font-size: 14.5px; color: var(--ink); padding: 7px 0; border-bottom: 1px solid var(--line); }
+ol.legs li:last-child { border-bottom: none; }
+ol.legs li::before { content: counter(leg); font-size: 12px; font-weight: 600; color: var(--muted); width: 14px; }
+.leg-dot { width: 10px; height: 10px; border-radius: 999px; flex: none; align-self: center; }
+.leg-meta { color: var(--muted); font-size: 13px; }
+.map-credit { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.pop-badge { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--cta-soft); color: var(--cta-hover);
+  font-size: 11px; letter-spacing: 0; text-transform: none; }
+
+/* the chat box shows focus with its own border; no inner ring on click */
+[data-testid="stChatInput"] textarea:focus, [data-testid="stChatInput"] textarea:focus-visible { outline: none !important; box-shadow: none !important; }
+[data-testid="stChatInput"]:focus-within { border-color: var(--line) !important;
+  box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px rgba(217, 119, 87, .14), 0 8px 24px -12px rgba(20, 20, 19, .12) !important; }
+/* inner layers follow the box's rounded corners, so the focus ring stays even all the way round */
+[data-testid="stChatInput"] { overflow: hidden; }
+[data-testid="stChatInput"] > div { border-radius: 19px !important; }
+
+/* ---------- left panel ---------- */
+[data-testid="stSidebar"] { background: rgba(245, 244, 237, .94); border-right: 1px solid var(--line); backdrop-filter: blur(8px); }
+[data-testid="stSidebar"][aria-expanded="true"] { min-width: 264px !important; max-width: 264px !important; }
+[data-testid="stSidebarUserContent"] { padding: 0 14px 16px; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 10px; }
+.side-brand { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+.side-brand .spark { color: var(--accent); font-size: 17px; }
+.side-sub { font-size: 12.5px; color: var(--muted); margin: -8px 0 6px 25px; }
+.side-label { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 4px 0; }
+[data-testid="stSidebar"] .st-key-new_chat button { border-radius: 10px !important; justify-content: flex-start; min-height: 40px; }
+[data-testid="stSidebar"] .st-key-view [data-testid="stButtonGroup"] { width: 100%; background: rgba(255,255,255,.7); border-radius: 10px; padding: 3px; }
+[data-testid="stSidebar"] .st-key-view button { flex: 1 1 0; }
+
+/* conversation list */
+.st-key-history [data-testid="stVerticalBlock"] { gap: 2px; }
+.st-key-history [data-testid="stHorizontalBlock"] { gap: 2px; }
+.st-key-history .stButton > button { min-height: 34px; padding: 4px 10px; border-radius: 8px; border: none; box-shadow: none;
+  background: transparent; color: var(--ink); font-weight: 450; justify-content: flex-start; }
+.st-key-history .stButton > button p { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.st-key-history .stButton > button:hover { background: var(--bubble); color: var(--ink); }
+.st-key-history .stButton > button[kind="primary"] { background: #FFFFFF; color: var(--ink); font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent); }
+.st-key-history .stButton > button[kind="primary"]:hover { background: #FFFFFF; }
+.st-key-history [class*="st-key-del_"] button { color: var(--faint); justify-content: center; padding: 4px; }
+.st-key-history [class*="st-key-del_"] button:hover { color: var(--cta-hover); background: var(--cta-soft); }
+
+/* settings at the bottom of the panel */
+.st-key-side_foot { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; }
+.st-key-side_foot [data-testid="stPopover"] > div > button { justify-content: flex-start; color: var(--ink) !important; min-height: 38px; }
+
+/* compact "Plan your trip" above an ongoing chat */
+.st-key-plan_mini { align-items: flex-start; margin-bottom: 8px; }
+.st-key-plan_mini button { background: var(--cta-soft); border: 1px solid #F3D3C4; color: var(--cta-hover); font-weight: 600;
+  border-radius: 999px; min-height: 36px; padding: 0 16px; }
+.st-key-plan_mini button:hover { background: #F6DCCF; border-color: var(--accent); color: var(--cta-hover); }
+
+/* let the background show behind the pinned chat box */
+[data-testid="stBottom"], [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background: transparent !important; }

@@ -1,0 +1,7 @@
+streamlit>=1.50
+openai>=1.40
+fastembed>=0.4
+faiss-cpu>=1.9
+numpy>=1.26
+requests>=2.31
+pydeck>=0.9
